@@ -1,19 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TravelLingo | Explore & Speak</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover destinations and learn useful local phrases with TravelLingo.">
+  <title>TravelLingo — Explore. Learn. Connect.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="navbar"><a class="brand" href="#home"><span class="brand-icon">✈</span> Travel<span>Lingo</span></a><nav id="navLinks"><a href="#home">Home</a><a href="#destinations">Destinations</a><a href="#how">How it works</a></nav><button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button></header>
-<main>
-<section class="hero" id="home"><div class="hero-copy"><span class="eyebrow">TRAVEL MORE · CONNECT BETTER</span><h1>See the world.<br><em>Speak its language.</em></h1><p>Discover unforgettable places and learn useful local phrases before your next adventure.</p><a class="primary-btn" href="#destinations">Explore destinations <span>↗</span></a><div class="hero-note"><span>🌍</span> Your journey starts with a hello.</div></div><div class="hero-art"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1100&q=85" alt="Beautiful Paris city view"><div class="floating-card"><span>✦ YOUR NEXT ADVENTURE</span><strong>Explore. Learn. Enjoy.</strong></div></div></section>
-<section class="destinations section" id="destinations"><div class="section-heading"><div><span class="eyebrow">PICK YOUR NEXT STOP</span><h2>Where to next?</h2><p>Choose a destination to reveal six must-see places and six useful local phrases.</p></div><div class="search-wrap"><span>⌕</span><input id="destinationSearch" type="search" placeholder="Search a city..." aria-label="Search city"></div></div><p class="results-label" id="resultsLabel">POPULAR DESTINATIONS</p><div class="destination-grid" id="destinationGrid"></div></section>
-<section class="dashboard section" id="cityDashboard" hidden><div class="city-heading"><div><span class="eyebrow">YOUR CITY GUIDE</span><h2 id="cityTitle"></h2><p id="cityDescription"></p></div><div class="city-meta"><span id="cityFlag"></span><span id="cityCountry"></span><span class="language-pill" id="cityLanguage"></span></div></div><div class="subheading"><h3>Places you shouldn't miss</h3><span>6 hand-picked experiences</span></div><div class="attraction-grid" id="attractionGrid"></div><section class="language-centre" id="languageCentre"><div class="language-intro"><span class="eyebrow">LOCAL LANGUAGE MINI CLASS</span><h3>Say it like a local <span id="languageFlag"></span></h3><p id="learningSubtitle"></p><div class="learning-tag" id="learningLanguage"></div></div><div class="phrase-grid" id="phraseGrid"></div><p class="language-note" id="languageNote">Tip: Practice these friendly phrases with a smile. Locals often appreciate the effort!</p></section></section>
-<section class="how section" id="how"><span class="eyebrow">SIMPLE AS THAT</span><h2>Your trip, made easier.</h2><div class="feature-grid"><article><span>🧭</span><h3>Choose a city</h3><p>Explore destinations and find places worth visiting.</p></article><article><span>📍</span><h3>Discover places</h3><p>Get six popular attractions to add to your travel plan.</p></article><article><span>💬</span><h3>Learn local phrases</h3><p>Practice six useful expressions for a more meaningful trip.</p></article></div></section>
-</main><footer><a class="brand" href="#home">✈ Travel<span>Lingo</span></a><p>Explore with curiosity. Connect with confidence.</p><small>Made for curious travellers · © 2026 TravelLingo</small></footer>
-<script src="script.js"></script>
-</body></html>
+  <header class="topbar">
+    <a class="logo" href="#home" aria-label="TravelLingo home"><span class="logo-mark">✈</span> travel<span class="logo-accent">lingo</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="navLinks">
+      <a class="active" href="#home">Home</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#learn">Learn phrases</a>
+      <a href="#quiz">Mini quiz</a>
+    </nav>
+    <a class="nav-cta" href="#destinations">Start learning <span>↗</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PASSPORT TO CONNECTION</div>
+        <h1>Travel farther.<br><em>Connect deeper.</em></h1>
+        <p class="hero-description">Discover beautiful places and learn the local words that turn a trip into a memorable experience.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#destinations">Explore destinations <span>→</span></a>
+          <a class="text-link" href="#learn">Learn a phrase <span>↗</span></a>
+        </div>
+        <div class="hero-proof"><div class="avatar-stack"><span>🇫🇷</span><span>🇯🇵</span><span>🇮🇳</span></div><p><strong>Explore with confidence</strong><br><small>Useful phrases for real-life travel</small></p></div>
+      </div>
+      <div class="hero-visual">
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1100&q=85" alt="Eiffel Tower in Paris at sunset">
+        <div class="photo-shade"></div>
+        <div class="photo-caption"><span class="caption-kicker">A LITTLE FRENCH GOES A LONG WAY</span><strong>Bonjour, Paris! <span>🇫🇷</span></strong><small>Paris · France</small></div>
+        <div class="floating-note"><span class="note-icon">💬</span><div><small>YOUR FIRST FRENCH PHRASE</small><strong>Bonjour!</strong><small>Hello · bon-zhoor</small></div></div>
+        <span class="hero-sparkle sparkle-one">✳</span><span class="hero-sparkle sparkle-two">✦</span>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div><strong>01</strong><span>Choose a destination</span></div><i></i>
+      <div><strong>02</strong><span>Discover local phrases</span></div><i></i>
+      <div><strong>03</strong><span>Travel with confidence</span></div>
+    </section>
+
+    <section class="section destinations-section" id="destinations">
+      <div class="section-top">
+        <div><p class="section-kicker">THE WORLD IS WAITING</p><h2>Where will you <em>go next?</em></h2><p class="section-description">Pick a destination and get familiar with the language before you arrive.</p></div>
+        <label class="search-box"><span>⌕</span><input id="destinationSearch" type="search" placeholder="Search a city or language..." aria-label="Search destinations"></label>
+      </div>
+      <div class="filter-row"><span class="results-label" id="resultsLabel">POPULAR DESTINATIONS</span><span class="tiny-label">3 PLACES TO EXPLORE</span></div>
+      <div class="destination-grid" id="destinationGrid"></div>
+    </section>
+
+    <section class="learn-section" id="learn">
+      <div class="learn-intro"><p class="section-kicker">SPEAK A LITTLE LOCAL</p><h2>Small phrases.<br><em>Big connections.</em></h2><p>From saying hello to ordering your favourite meal, learn simple expressions you can actually use on your journey.</p><div class="learn-tip"><span>✦</span><p><strong>Travel tip</strong><br>Even a simple greeting in the local language can make a warm first impression.</p></div></div>
+      <div class="phrase-panel">
+        <div class="phrase-panel-head"><div><span class="live-dot"></span><span id="phraseLanguage">TAMIL PHRASEBOOK</span></div><select id="categoryFilter" aria-label="Filter phrase category"><option value="All">All phrases</option><option value="Greetings">Greetings</option><option value="Food">Food & dining</option><option value="Travel">Getting around</option><option value="Shopping">Shopping</option></select></div>
+        <div class="selected-place"><span id="selectedFlag">🇮🇳</span><div><strong id="phraseTitle">Useful Tamil phrases</strong><small id="phraseSubtitle">For your visit to Chennai, India</small></div></div>
+        <div id="phraseGrid" class="phrase-list"></div>
+        <div class="phrase-footer"><span>✦ Learn a phrase every day</span><span id="phraseCount">5 PHRASES</span></div>
+      </div>
+    </section>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-heading"><p class="section-kicker">A QUICK LITTLE CHALLENGE</p><h2>Can you speak <em>the lingo?</em></h2><p>Check what you remember with a fun mini quiz.</p></div>
+      <div class="quiz-card">
+        <div class="quiz-top"><span>✦ TRAVEL LINGO QUIZ</span><span id="quizProgress">QUESTION 01 / 03</span></div>
+        <p class="quiz-prompt">What does this phrase mean?</p><h3 id="quizQuestion">Merci</h3>
+        <div id="quizOptions" class="quiz-options"></div>
+        <div class="quiz-bottom"><p id="quizFeedback" aria-live="polite">Choose the correct meaning to continue.</p><button id="nextQuestion" class="button button-dark">Next question →</button></div>
+      </div>
+    </section>
+
+    <section class="bottom-cta"><div class="cta-globe">🌍</div><div><p class="section-kicker">YOUR NEXT ADVENTURE STARTS HERE</p><h2>Be a traveller, not just a tourist.</h2><p>Explore a place. Learn a phrase. Make a connection.</p></div><a class="button button-light" href="#destinations">Find your destination →</a></section>
+  </main>
+
+  <footer><a class="logo footer-logo" href="#home"><span class="logo-mark">✈</span> travel<span class="logo-accent">lingo</span></a><p>Explore new places. Learn local languages. Connect with the world.</p><small>© 2026 TravelLingo · A Tourism & Language Learning project</small><a class="back-top" href="#home">Back to top ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
