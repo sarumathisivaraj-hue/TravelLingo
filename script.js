@@ -1,9 +1,89 @@
-const cities = {
- chennai:{name:'Chennai',country:'India',flag:'🇮🇳',language:'Tamil',description:'A lively coastal city where heritage, beaches and South Indian flavours come together.',image:'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=900&q=85',places:[['Marina Beach','A long city beach perfect for an early walk and sunset views.','https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80'],['Kapaleeshwarar Temple','A colourful Dravidian-style temple in Mylapore.','https://images.unsplash.com/photo-1606293926075-69a00dbf2f5e?auto=format&fit=crop&w=700&q=80'],['Fort St. George','A historic fort that tells stories of colonial Chennai.','https://images.unsplash.com/photo-1566139884665-8e2f5f6b8b6a?auto=format&fit=crop&w=700&q=80'],['Government Museum','Explore art, archaeology and cultural collections.','https://images.unsplash.com/photo-1566139884665-8e2f5f6b8b6a?auto=format&fit=crop&w=700&q=80'],['San Thome Basilica','A beautiful white basilica near the seafront.','https://images.unsplash.com/photo-1548625361-ec853fcb4f6f?auto=format&fit=crop&w=700&q=80'],['Elliot’s Beach','A relaxed beach spot popular for evening visits.','https://images.unsplash.com/photo-1473116763249-2ffaaef81cc3?auto=format&fit=crop&w=700&q=80']],phrases:[['வணக்கம்','Hello','Vanakkam'],['நன்றி','Thank you','Nandri'],['தயவுசெய்து','Please','Thayavuseithu'],['இது எங்கே?','Where is this?','Idhu enge?'],['எவ்வளவு?','How much?','Evvalavu?'],['உதவி செய்யுங்கள்','Please help me','Udhavi seiyungal']]},
- paris:{name:'Paris',country:'France',flag:'🇫🇷',language:'French',description:'The City of Light welcomes you with art, iconic landmarks and charming streets.',image:'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=85',places:[['Eiffel Tower','The iconic iron tower with sweeping city views.','https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=700&q=80'],['Louvre Museum','One of the world’s best-known art museums.','https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=700&q=80'],['Notre-Dame Cathedral','A landmark Gothic cathedral on the Île de la Cité.','https://images.unsplash.com/photo-1478391679764-b2d8b3cd1e94?auto=format&fit=crop&w=700&q=80'],['Arc de Triomphe','A monumental arch at the top of the Champs-Élysées.','https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=700&q=80'],['Montmartre','A hilltop neighbourhood known for artists and views.','https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=700&q=80'],['Seine River','Enjoy scenic riverside walks and boat cruises.','https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=700&q=80']],phrases:[['Bonjour','Hello','bohn-ZHOOR'],['Merci','Thank you','mehr-SEE'],['S’il vous plaît','Please','seel voo PLEH'],['Où est… ?','Where is…?','oo eh'],['Combien ça coûte ?','How much is it?','kohm-BYEN sah KOOT'],['À l’aide !','Help!','ah LED']]},
- tokyo:{name:'Tokyo',country:'Japan',flag:'🇯🇵',language:'Japanese',description:'A dazzling mix of traditional temples, neon streets, food and future-forward culture.',image:'https://images.unsplash.com/photo-1540959733332-eab4de49ec71?auto=format&fit=crop&w=900&q=85',places:[['Senso-ji Temple','Tokyo’s famous Buddhist temple in Asakusa.','https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=700&q=80'],['Shibuya Crossing','Experience one of the world’s busiest pedestrian crossings.','https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=700&q=80'],['Tokyo Skytree','A landmark tower with panoramic city views.','https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=700&q=80'],['Meiji Shrine','A peaceful shrine surrounded by forest.','https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=700&q=80'],['Ueno Park','A spacious park with museums and seasonal blossoms.','https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=700&q=80'],['Akihabara','A lively district for games, anime and electronics.','https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=700&q=80']],phrases:[['こんにちは','Hello','Konnichiwa'],['ありがとう','Thank you','Arigatou'],['お願いします','Please','Onegaishimasu'],['どこですか？','Where is it?','Doko desu ka?'],['いくらですか？','How much is it?','Ikura desu ka?'],['助けてください','Please help me','Tasukete kudasai']]}
-};
-const destinationGrid=document.getElementById('destinationGrid'), searchInput=document.getElementById('destinationSearch'), dashboard=document.getElementById('cityDashboard');
-function renderDestinations(filter=''){const matches=Object.values(cities).filter(c=>c.name.toLowerCase().includes(filter.toLowerCase()));destinationGrid.innerHTML='';document.getElementById('resultsLabel').textContent=filter?`${matches.length} DESTINATION${matches.length===1?'':'S'} FOUND`:'POPULAR DESTINATIONS';if(!matches.length){destinationGrid.innerHTML='<div class="empty-state">No featured city found. Try Chennai, Paris or Tokyo.</div>';return;}matches.forEach(city=>{const card=document.createElement('article');card.className='destination-card';card.innerHTML=`<img src="${city.image}" alt="${city.name}" loading="lazy"><div class="destination-info"><small>${city.flag} &nbsp;${city.country.toUpperCase()}</small><h3>${city.name}</h3><p>Explore the city →</p></div>`;card.addEventListener('click',()=>showCity(city.name));destinationGrid.appendChild(card);});}
-function showCity(name){const city=cities[name.toLowerCase()];if(!city)return;dashboard.hidden=false;document.getElementById('cityTitle').textContent=city.name;document.getElementById('cityDescription').textContent=city.description;document.getElementById('cityFlag').textContent=city.flag;document.getElementById('cityCountry').textContent=city.country;document.getElementById('cityLanguage').textContent=`Language: ${city.language}`;document.getElementById('learningLanguage').textContent=city.language;document.getElementById('languageFlag').textContent=city.flag;document.getElementById('learningSubtitle').textContent=`Six friendly ${city.language} phrases to help you connect while exploring ${city.name}.`;document.getElementById('attractionGrid').innerHTML=city.places.map((p,i)=>`<article class="attraction-card"><img src="${p[2]}" alt="${p[0]}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80'"><div><h4>${i+1}. ${p[0]}</h4><p>${p[1]}</p></div></article>`).join('');document.getElementById('phraseGrid').innerHTML=city.phrases.map(p=>`<article class="phrase-card"><strong>${p[0]}</strong><p>${p[1]}</p><small>Pronunciation: ${p[2]}</small></article>`).join('');dashboard.scrollIntoView({behavior:'smooth',block:'start'});}
-searchInput.addEventListener('input',e=>renderDestinations(e.target.value.trim()));document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));renderDestinations();
+const destinations = [
+  {id:1,city:"Chennai",country:"India",language:"Tamil",flag:"🇮🇳",tag:"CULTURE & COAST",
+   image:  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTh9mqlO05I09JwkQgawgz97uSCEg8uascDCIVTNyJBmteCdj2wQFdpIG4&s=10",
+    description:"Colourful culture, coastal views and timeless temples.",phrases:[
+    {local:"Vanakkam",meaning:"Hello",category:"Greetings",pronunciation:"va-nak-kam"},
+    {local:"Nandri",meaning:"Thank you",category:"Greetings",pronunciation:"nan-dri"},
+    {local:"Idhu evvalavu?",meaning:"How much is this?",category:"Shopping",pronunciation:"i-dhu ev-va-la-vu"},
+    {local:"Toilet enga irukku?",meaning:"Where is the restroom?",category:"Travel",pronunciation:"toi-let en-ga i-ruk-ku"},
+    {local:"Thanni venum",meaning:"I need water",category:"Food",pronunciation:"than-ni ve-num"}]},
+  {id:2,city:"Paris",country:"France",language:"French",flag:"🇫🇷",tag:"ART & ROMANCE",
+   image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3hA1iWPrRQf0AlwYR-ny3KFP3oibiNtCCA-QrxN2bFixq1o16wt9GbOmg&s=10",
+    description:"Charming streets, iconic art and lovely cafés.",phrases:[
+    {local:"Bonjour",meaning:"Hello",category:"Greetings",pronunciation:"bon-zhoor"},
+    {local:"Merci",meaning:"Thank you",category:"Greetings",pronunciation:"mehr-see"},
+    {local:"Combien ça coûte ?",meaning:"How much does it cost?",category:"Shopping",pronunciation:"kom-byan sa koot"},
+    {local:"Où est la gare ?",meaning:"Where is the station?",category:"Travel",pronunciation:"oo eh la gar"},
+    {local:"L'addition, s'il vous plaît",meaning:"The bill, please",category:"Food",pronunciation:"la-dee-syon seel voo pleh"}]},
+  {id:3,city:"Tokyo",country:"Japan",language:"Japanese",flag:"🇯🇵",tag:"CITY & TRADITION",
+   image:  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQwDTMsJL95stsVxGvawWGKXE3zPXu2otcSL3HTCD4b399Ipn5Kj99GK4&s=10",
+    description:"A vibrant mix of modern life and rich tradition.",phrases:[
+    {local:"Konnichiwa",meaning:"Hello",category:"Greetings",pronunciation:"kon-nee-chee-wa"},
+    {local:"Arigatou",meaning:"Thank you",category:"Greetings",pronunciation:"ah-ree-gah-toh"},
+    {local:"Ikura desu ka?",meaning:"How much is it?",category:"Shopping",pronunciation:"ee-koo-rah dess kah"},
+    {local:"Eki wa doko desu ka?",meaning:"Where is the station?",category:"Travel",pronunciation:"eh-kee wa doh-koh dess kah"},
+    {local:"Mizu o kudasai",meaning:"Water, please",category:"Food",pronunciation:"mee-zoo oh koo-dah-sigh"}]}
+];
+let selectedDestination=destinations[0],questionIndex=0,answered=false;
+const $=id=>document.getElementById(id);
+function renderDestinations(list){
+  $("destinationGrid").innerHTML="";
+  $("resultsLabel").textContent=list.length?`SHOWING ${list.length} DESTINATION${list.length===1?"":"S"}`:"NO MATCHES FOUND";
+  if(!list.length){$("destinationGrid").innerHTML='<p class="empty-state">No destinations found. Try another city or language.</p>';return;}
+  list.forEach(d=>{
+    const card=document.createElement("article");card.className="destination-card";
+    card.innerHTML=`<div class="destination-image"><img src="${d.image}" alt="${d.city} travel destination" loading="lazy"><span class="destination-tag">${d.tag}</span></div><div class="destination-info"><div class="destination-title"><h3>${d.city}, ${d.country}</h3><span>${d.flag}</span></div><p>${d.description}</p><div class="destination-bottom"><small>Language · ${d.language}</small><button type="button">Explore phrases ↗</button></div></div>`;
+    card.querySelector("button").addEventListener("click",()=>selectDestination(d.id));$("destinationGrid").appendChild(card);
+  });
+}
+function selectDestination(id){
+  selectedDestination=destinations.find(d=>d.id===id);
+  $("phraseLanguage").textContent=`${selectedDestination.language.toUpperCase()} PHRASEBOOK`;
+  $("selectedFlag").textContent=selectedDestination.flag;
+  $("phraseTitle").textContent=`Useful ${selectedDestination.language} phrases`;
+  $("phraseSubtitle").textContent=`For your visit to ${selectedDestination.city}, ${selectedDestination.country}`;
+  $("categoryFilter").value="All";renderPhrases();
+  $("learn").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderPhrases(){
+  const category=$("categoryFilter").value;
+  const phrases=selectedDestination.phrases.filter(p=>category==="All"||p.category===category);
+  $("phraseGrid").innerHTML="";$("phraseCount").textContent=`${phrases.length} PHRASE${phrases.length===1?"":"S"}`;
+  if(!phrases.length){$("phraseGrid").innerHTML='<p class="empty-state">No phrases in this category yet.</p>';return;}
+  phrases.forEach(p=>{
+    const item=document.createElement("div");item.className="phrase-item";
+    item.innerHTML=`<div><div class="local">${p.local}</div><div class="meaning">${p.meaning}</div><div class="pronunciation">Say it: ${p.pronunciation}</div></div><button class="save-button" type="button">☆ Save</button>`;
+    const button=item.querySelector("button");button.addEventListener("click",()=>savePhrase(p,button));$("phraseGrid").appendChild(item);
+  });
+}
+function savePhrase(phrase,button){
+  const saved=JSON.parse(localStorage.getItem("travelLingoSaved")||"[]");
+  const key=`${selectedDestination.city}:${phrase.local}`;
+  const exists=saved.some(p=>p.key===key);
+  if(!exists){saved.push({...phrase,key,city:selectedDestination.city,language:selectedDestination.language});localStorage.setItem("travelLingoSaved",JSON.stringify(saved));}
+  button.textContent=exists?"✓ Saved":"✓ Saved";button.classList.add("saved");
+}
+$("destinationSearch").addEventListener("input",e=>{
+  const term=e.target.value.toLowerCase().trim();
+  renderDestinations(destinations.filter(d=>`${d.city} ${d.country} ${d.language}`.toLowerCase().includes(term)));
+});
+$("categoryFilter").addEventListener("change",renderPhrases);
+const questions=[
+  {phrase:"Merci",answer:"Thank you",options:["Good morning","Thank you","Goodbye","Please"]},
+  {phrase:"Vanakkam",answer:"Hello",options:["Hello","Sorry","Water","Goodbye"]},
+  {phrase:"Arigatou",answer:"Thank you",options:["Where is it?","Hello","Thank you","How much?"]}
+];
+function showQuestion(){
+  const q=questions[questionIndex];answered=false;$("quizQuestion").textContent=q.phrase;
+  $("quizProgress").textContent=`QUESTION ${String(questionIndex+1).padStart(2,"0")} / 03`;$("quizFeedback").textContent="Choose the correct meaning to continue.";
+  $("quizOptions").innerHTML="";
+  q.options.forEach(option=>{const b=document.createElement("button");b.type="button";b.textContent=option;b.addEventListener("click",()=>{
+    if(answered)return;answered=true;
+    $("quizFeedback").textContent=option===q.answer?"Correct! Great job. ✨":`Good try! The correct answer is “${q.answer}”.`;
+    $("quizOptions").querySelectorAll("button").forEach(x=>x.disabled=true);
+  });$("quizOptions").appendChild(b);});
+}
+$("nextQuestion").addEventListener("click",()=>{questionIndex=(questionIndex+1)%questions.length;showQuestion();});
+$("menuToggle").addEventListener("click",()=>{const nav=$("navLinks");const open=nav.classList.toggle("open");$("menuToggle").setAttribute("aria-expanded",String(open));});
+$("navLinks").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{$("navLinks").classList.remove("open");$("menuToggle").setAttribute("aria-expanded","false");}));
+renderDestinations(destinations);renderPhrases();showQuestion();
